@@ -212,7 +212,7 @@ services:
   # and `*-cloud` model tags cannot reach a cloud. Models come from the
   # ollama-pull one-off below.
   ollama:
-    image: ollama/ollama:0.40.16@sha256:910d0d8107b538fb0894e63163eb195de0cc7aefcbc666dc62d3b18f71124592
+    image: ollama/ollama:0.40.19@sha256:7e8c7ba387b11b09dcce1eff1118b1ab433564ed263434a7730c209f2ee346f4
     container_name: septum-ollama
     environment:
       OLLAMA_NUM_PARALLEL: ${OLLAMA_NUM_PARALLEL:-1}
@@ -240,7 +240,7 @@ services:
   # internet at all: copy a connected host's ~/.ollama/models into the
   # <project>_ollama-data volume instead.
   ollama-pull:
-    image: ollama/ollama:0.40.16@sha256:910d0d8107b538fb0894e63163eb195de0cc7aefcbc666dc62d3b18f71124592
+    image: ollama/ollama:0.40.19@sha256:7e8c7ba387b11b09dcce1eff1118b1ab433564ed263434a7730c209f2ee346f4
     environment:
       OLLAMA_HOST: 127.0.0.1:11434
     entrypoint:
@@ -257,7 +257,7 @@ services:
   # The only service with published ports and the only one on `edge`
   # (besides the ollama-pull one-off).
   zone-edge:
-    image: haproxy:3.4-alpine@sha256:b9fe316f718d5015c5cfebd8ca019591f3e44656f61d93cb8b59a1028961e530
+    image: haproxy:3.5-alpine@sha256:3d582482834d79c27172e8fcfb4ca8d1e5b083bb13ad0381a4015d4e4ec05ad9
     container_name: septum-zone-edge
     environment:
       SEPTUM_GATEWAY_QUEUE_ADDR: ${SEPTUM_GATEWAY_QUEUE_ADDR:?set SEPTUM_GATEWAY_QUEUE_ADDR to <gateway-private-ip>:6379 (see docker-compose.airgap.yml header)}
